@@ -7,7 +7,7 @@ and reset their minds through guided, eyes-closed sessions with ambient sound.
  
 <!-- Add a demo GIF or screenshots here once the Home screen is built -->
  
-> Status: in development (Phase 1, background audio test). See the [build plan](docs/build-plan.md).
+> Status: in development (Phase 1, background audio test).
  
 ---
  
