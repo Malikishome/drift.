@@ -51,3 +51,8 @@ Thumbs.db
 .claude/
 blueprint/
 CLAUDE.md
+
+# Media files are stored privately, not in the repo
+assets/sounds/
+assets/video/
+assets/voice/
