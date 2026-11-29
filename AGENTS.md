@@ -12,7 +12,9 @@ attribution.
 
 **drift** - an Expo (React Native) app targeting iOS, Android, and web.
 
-> TODO: one-line description of the problem drift solves.
+A short, guided, eyes-closed break: the user picks a length (10, 15 or 30
+minutes) and a calming sound, a voice guides them in, and a gentle chime and
+spoken message bring them back, so they never need to look at the screen.
 
 ## Proportional engineering
 
