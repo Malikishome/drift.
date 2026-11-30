@@ -23,7 +23,7 @@ const emptyStats = (): ProgressStats => ({
   lastPosition: 0,
 });
 
-export default function AudioTestScreen() {
+export default function HomeScreen() {
   const player = useAudioPlayer(RAIN_TEST);
   const stats = useRef<ProgressStats>(emptyStats());
   const [isPlaying, setIsPlaying] = useState(false);
