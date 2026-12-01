@@ -45,23 +45,6 @@ The phone pauses app code when the screen locks, but background audio keeps runn
 never counts down in JavaScript. It saves an **end time** at Start and checks it on every audio
 progress update. Details are in [ARCHITECTURE.md](docs/ARCHITECTURE.md).
  
-## Getting started
- 
-### Prerequisites
- 
-- [Node.js](https://nodejs.org/) (LTS)
-- A phone with **Expo Go** for UI work, or a **development build** for background audio testing
-- Optional: **Android Studio** (Android emulator) or **Xcode** on a Mac (iOS simulator)
-### Install and run
- 
-```bash
-git clone https://github.com/YOUR-USERNAME/drift.git
-cd drift
-npm install
-npx expo start
-```
- 
-Scan the QR code with Expo Go, or press `a` for an Android emulator / `i` for an iOS simulator.
  
 ### Media files
  
@@ -85,12 +68,7 @@ src/session/  Session engine: stages, timing, fades, pause/resume
 docs/         Project plan, build plan, architecture, design references
 ```
  
-## Docs
- 
-- [Project plan](docs/project-plan.md): what drift. is and why
-- [Build plan](docs/build-plan.md): phases, tasks and progress
-- [Architecture](docs/ARCHITECTURE.md): how the pieces work together
-- [Home screen reference](docs/reference/home-screen-E.html): open in a browser
+
 ## Credits
  
 Sound and video credits are listed in the app's About screen.
