@@ -1,5 +1,6 @@
-import { useAudioPlayer, type AudioStatus } from "expo-audio";
-import { useEffect, useRef, useState } from "react";
+import { useAudioPlayer, type AudioPlayer, type AudioStatus } from "expo-audio";
+import { Link } from "expo-router";
+import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 // Temporary Feature 1 screen. Feature 3 replaces it with Home.
@@ -25,13 +26,11 @@ const emptyStats = (): ProgressStats => ({
 
 export default function HomeScreen() {
   const player = useAudioPlayer(RAIN_TEST);
-  const stats = useRef<ProgressStats>(emptyStats());
+  const [stats, setStats] = useState<ProgressStats>(emptyStats);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playerError, setPlayerError] = useState<string | null>(null);
-  const [, setRenderTick] = useState(0);
 
   useEffect(() => {
-    player.loop = true;
     const subscription = player.addListener(
       "playbackStatusUpdate",
       (status: AudioStatus) => {
@@ -39,19 +38,28 @@ export default function HomeScreen() {
         if (!status.playing) return;
 
         const now = Date.now();
-        const s = stats.current;
-        if (s.lastAt > 0) s.maxGapMs = Math.max(s.maxGapMs, now - s.lastAt);
-        if (status.currentTime < s.lastPosition) s.loops += 1;
-        s.count += 1;
-        s.lastAt = now;
-        s.lastPosition = status.currentTime;
-
-        if (s.count % 30 === 0) {
-          console.log(
-            `[audio-test] updates=${s.count} elapsed=${elapsedSeconds(s)}s maxGap=${s.maxGapMs}ms loops=${s.loops}`,
-          );
-        }
-        setRenderTick((tick) => tick + 1);
+        setStats((prev) => {
+          const next: ProgressStats = {
+            ...prev,
+            count: prev.count + 1,
+            maxGapMs:
+              prev.lastAt > 0
+                ? Math.max(prev.maxGapMs, now - prev.lastAt)
+                : prev.maxGapMs,
+            loops:
+              status.currentTime < prev.lastPosition
+                ? prev.loops + 1
+                : prev.loops,
+            lastAt: now,
+            lastPosition: status.currentTime,
+          };
+          if (next.count % 30 === 0) {
+            console.log(
+              `[audio-test] updates=${next.count} elapsed=${elapsedSeconds(next)}s maxGap=${next.maxGapMs}ms loops=${next.loops}`,
+            );
+          }
+          return next;
+        });
       },
     );
     return () => subscription.remove();
@@ -64,7 +72,8 @@ export default function HomeScreen() {
       setIsPlaying(false);
       return;
     }
-    stats.current = emptyStats();
+    setStats(emptyStats());
+    enableLoop(player);
     player.setActiveForLockScreen(true, {
       title: "Drift",
       artist: "Background audio test",
@@ -73,7 +82,7 @@ export default function HomeScreen() {
     setIsPlaying(true);
   };
 
-  const s = stats.current;
+  const s = stats;
 
   return (
     <View style={styles.container}>
@@ -94,6 +103,10 @@ export default function HomeScreen() {
         </Text>
       )}
 
+      <Link href="/loop-check" style={styles.link}>
+        Loop check
+      </Link>
+
       <View style={styles.stats}>
         <Text>Elapsed: {s.count > 0 ? elapsedSeconds(s) : 0} s</Text>
         <Text>Progress updates: {s.count}</Text>
@@ -102,6 +115,11 @@ export default function HomeScreen() {
       </View>
     </View>
   );
+}
+
+// React Compiler treats the hook's player as immutable, so the property write lives here.
+function enableLoop(player: AudioPlayer): void {
+  player.loop = true;
 }
 
 function elapsedSeconds(s: ProgressStats): number {
@@ -126,6 +144,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#1F2A24",
   },
   buttonText: { color: "#FFFFFF", fontSize: 18, fontWeight: "700" },
+  link: { minHeight: 44, padding: 12, fontSize: 16, color: "#1F2A24" },
   error: { color: "#B3261E", textAlign: "center" },
   stats: { gap: 6, alignItems: "flex-start" },
 });
